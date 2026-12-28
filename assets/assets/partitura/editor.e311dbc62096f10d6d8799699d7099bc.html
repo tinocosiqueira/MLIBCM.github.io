@@ -45,17 +45,17 @@ const vis=i=>i.t!='n'||i.tr==track;
 function save(){try{localStorage.d=JSON.stringify(D)}catch(e){}}
 function draw(){
  const W=$('v').clientWidth,s=$('s');s.setAttribute('width',W);let h='';
- const ln=(a,b,c,d,col='#111713',w=1)=>h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/MLIBCM.github.io/>`;
+ const ln=(a,b,c,d,col='#111713',w=1)=>h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/>`;
  const tx=(x,y,t,sz=13,extra='')=>h+=`<text x="${x}" y="${y}" font-size="${sz}" fill="#111713" ${extra}>${esc(t)}</text>`;
  for(let t=Math.floor(off/beat())*beat();X(t)<W;t+=beat()){if(t<0)continue;const b=t%bar()==0;ln(X(t)-8,b?20:130,X(t)-8,b?300:190,b?'#9D9787':'#D8D3C7');if(b)tx(X(t)-4,16,t/bar()+1,11)}
  for(let i=0;i<5;i++)ln(0,142+i*12,W,142+i*12);
  D.items.forEach((i,k)=>{if(!vis(i))return;const x=X(i.s),w=i.d*z;if(x+w<0||x>W)return;const on=i===sel,g=`<g data-k="${k}">`;h+=g;
-  if(i.t=='n'){const y=Y(i.p);h+=`<rect x="${x}" y="${y-3}" width="${Math.max(3,w-10)}" height="6" fill="${on?'#9BBC53':'#718056'}"/MLIBCM.github.io/>`;
+  if(i.t=='n'){const y=Y(i.p);h+=`<rect x="${x}" y="${y-3}" width="${Math.max(3,w-10)}" height="6" fill="${on?'#9BBC53':'#718056'}"/>`;
    for(let l=202;l<=y;l+=12)ln(x-9,l,x+9,l);for(let l=130;l>=y;l-=12)ln(x-9,l,x+9,l);
-   h+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5.5" transform="rotate(-20 ${x} ${y})" stroke="${on?'#8DAA46':'#111713'}" stroke-width="2" fill="${i.d>=960?'#F6F2E6':on?'#8DAA46':'#111713'}"/MLIBCM.github.io/>`;
+   h+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5.5" transform="rotate(-20 ${x} ${y})" stroke="${on?'#8DAA46':'#111713'}" stroke-width="2" fill="${i.d>=960?'#F6F2E6':on?'#8DAA46':'#111713'}"/>`;
    if(i.d<1920){const up=y>166,sx=up?x+6:x-6,e=up?y-36:y+36;ln(sx,y,sx,e,'#111713',1.5);for(let f=0;f<(i.d<=120?2:i.d<=360?1:0);f++)ln(sx,e+(up?f*7:-f*7),sx+9,e+(up?9+f*7:-9-f*7),'#111713',2)}
-   if(NM[i.p%12][1])tx(x-18,y+5,'♯',15);h+=`<circle cx="${x}" cy="${y}" r="13" fill="transparent"/MLIBCM.github.io/>`}
-  else{const y=i.t=='c'?48:272;h+=`<rect x="${x-6}" y="${y-18}" width="${Math.max(i.x.length*9+10,w-4)}" height="28" rx="4" fill="${on?'#9BBC53':i.t=='c'?'#EAE4D5':'#ECE7DB'}" fill-opacity=".9"/MLIBCM.github.io/>`;tx(x,y,i.x,i.t=='c'?17:15,i.t=='c'?'font-weight="bold"':'')}
+   if(NM[i.p%12][1])tx(x-18,y+5,'♯',15);h+=`<circle cx="${x}" cy="${y}" r="13" fill="transparent"/>`}
+  else{const y=i.t=='c'?48:272;h+=`<rect x="${x-6}" y="${y-18}" width="${Math.max(i.x.length*9+10,w-4)}" height="28" rx="4" fill="${on?'#9BBC53':i.t=='c'?'#EAE4D5':'#ECE7DB'}" fill-opacity=".9"/>`;tx(x,y,i.x,i.t=='c'?17:15,i.t=='c'?'font-weight="bold"':'')}
   h+='</g>'});
  ln(X(head),20,X(head),300,'#8DAA46',2);tx(4,34,'Cifra',11);tx(4,306,'Letra',11);s.innerHTML=h}
 function pos(t){return [Math.floor(t/bar())+1,Math.floor(t%bar()/beat())+1,t%beat()]}
@@ -164,7 +164,7 @@ function score(tr){const lead=tr==track,words=lead?D.items.filter(i=>i.t=='w'):[
   return{...m,vs}})}
 const base=v=>[1440,720,360,180].includes(v)?v/1.5:v;
 function render(off0,zz,W){const keep=[off,z];off=off0;z=zz;let h='';const Ys=st=>190-(st-+$('clave').value)*6,ink='#111713';
- const ln=(a,b,c,d,col=ink,w=1)=>h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/MLIBCM.github.io/>`;
+ const ln=(a,b,c,d,col=ink,w=1)=>h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/>`;
  const tx=(x,y,t,sz=13,ex='')=>h+=`<text x="${x}" y="${y}" font-size="${sz}" fill="${ink}" ${ex}>${esc(t)}</text>`;
  const vw=t=>X(t)>60&&X(t)<W+40;
  function sig(x,k){const bass=+$('clave').value==18,p=k>0?[38,35,39,36,33,37,34]:[34,37,33,36,32,35,31];for(let i=0;i<Math.abs(k);i++)tx(x+i*(x!=40?5:6),Ys(p[i]-(bass?14:0))+5,k>0?'♯':'♭',15);if(!k&&x!=40)tx(x+10,166,'♮',18)}
@@ -180,24 +180,24 @@ function render(off0,zz,W){const keep=[off,z];off=off0;z=zz;let h='';const Ys=st
  sc.forEach(m=>{D.key=keyAt(m.s);const mem={};m.vs.forEach((els,vi)=>{up0=m.vs.length>1?vi%2==0:null;const dy=m.vs.length>1?(vi%2?24:-24)*(1+(vi>>1)/2):0;
   els.forEach(el=>{const x=el.whole?X(m.s+m.len/2)-8:X(el.s);if(!vw(el.whole?m.s:el.s))return;
   const wv=el.tri?el.v*1.5:el.v,b=base(wv),dot=b!=wv&&!el.whole;if(el.tri&&el.s%480==0)tx(X(el.s+240)-3,vi%2?236:112,'3',13,'font-style="italic"');
-  if(!el.n.length){flush();h+=`<g transform="translate(0 ${dy})">`;if(el.whole||b>=1920)h+=`<rect x="${x}" y="154" width="14" height="6"/MLIBCM.github.io/>`;else if(b==960)h+=`<rect x="${x}" y="160" width="14" height="6"/MLIBCM.github.io/>`;
-   else if(b==480)h+=`<path d="M${x} 150l7 9-6 7 7 9q-9-3-5 7" fill="none" stroke="${ink}" stroke-width="2.5"/MLIBCM.github.io/>`;
-   else{const f=b==240?1:b==120?2:3;ln(x+8,154,x+1,180,ink,2);for(let j=0;j<f;j++){h+=`<circle cx="${x}" cy="${157+j*7}" r="3"/MLIBCM.github.io/>`;ln(x,159+j*7,x+8-j*2,155+j*7,ink,1.5)}}
+  if(!el.n.length){flush();h+=`<g transform="translate(0 ${dy})">`;if(el.whole||b>=1920)h+=`<rect x="${x}" y="154" width="14" height="6"/>`;else if(b==960)h+=`<rect x="${x}" y="160" width="14" height="6"/>`;
+   else if(b==480)h+=`<path d="M${x} 150l7 9-6 7 7 9q-9-3-5 7" fill="none" stroke="${ink}" stroke-width="2.5"/>`;
+   else{const f=b==240?1:b==120?2:3;ln(x+8,154,x+1,180,ink,2);for(let j=0;j<f;j++){h+=`<circle cx="${x}" cy="${157+j*7}" r="3"/>`;ln(x,159+j*7,x+8-j*2,155+j*7,ink,1.5)}}
    if(dot)tx(x+16,162,'•');h+='</g>';return}
   const ys=[];el.n.forEach(({i,stop,start})=>{const sp=spell(i.p),st=sp.oct*7+sp.l,y=Ys(st),k=D.items.indexOf(i),dr=DR(i.tr),col=i===sel?'#9BBC53':ink;ys.push(y);
    for(let l=202;l<=y;l+=12)ln(x-9,l,x+9,l);for(let l=130;l>=y;l-=12)ln(x-9,l,x+9,l);h+=`<g data-k="${k}">`;
-   if(dr){ln(x-5,y-5,x+5,y+5,col,2);ln(x-5,y+5,x+5,y-5,col,2)}else h+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5.5" stroke="${col}" stroke-width="2" fill="${b>=960?'#F6F2E6':col}"/MLIBCM.github.io/>`;
+   if(dr){ln(x-5,y-5,x+5,y+5,col,2);ln(x-5,y+5,x+5,y-5,col,2)}else h+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5.5" stroke="${col}" stroke-width="2" fill="${b>=960?'#F6F2E6':col}"/>`;
    const cur=st in mem?mem[st]:kalt(sp.l);if(!dr&&!stop&&cur!=sp.al)tx(x-19,y+5,sp.al>0?'♯':sp.al<0?'♭':'♮',16);mem[st]=sp.al;
-   h+=`<circle cx="${x}" cy="${y}" r="11" fill="transparent"/MLIBCM.github.io/></g>`;if(dot)tx(x+10,y+3,'•');
-   if(stop&&tie[k]){const d=up0===false?-1:1;h+=`<path d="M${tie[k]+6} ${y+7*d}Q${(tie[k]+x)/2} ${y+17*d} ${x-6} ${y+7*d}" fill="none" stroke="${ink}" stroke-width="1.5"/MLIBCM.github.io/>`}if(start)tie[k]=x});
+   h+=`<circle cx="${x}" cy="${y}" r="11" fill="transparent"/></g>`;if(dot)tx(x+10,y+3,'•');
+   if(stop&&tie[k]){const d=up0===false?-1:1;h+=`<path d="M${tie[k]+6} ${y+7*d}Q${(tie[k]+x)/2} ${y+17*d} ${x-6} ${y+7*d}" fill="none" stroke="${ink}" stroke-width="1.5"/>`}if(start)tie[k]=x});
   const g={x,v:wv,top:Math.min(...ys),bot:Math.max(...ys),mid:(Math.min(...ys)+Math.max(...ys))/2,beat:m.i+':'+Math.floor((el.s-m.s)/(m.d==8?720:480))};
   if(b>360||grp.length&&grp[0].beat!=g.beat)flush();if(b<1920){grp.push(g);if(b>360)flush()}});flush()})});
  D.keys.forEach(([t,k])=>{if(!t||!vw(t))return;D.key=k;sig(X(t)-44,k)});
-D.items.forEach((i,k)=>{if(i.t=='n'||i.t=='s'||!vw(i.s))return;const y=i.t=='c'?48:322;h+=`<g data-k="${k}"><rect x="${X(i.s)-6}" y="${y-18}" width="${Math.max(i.x.length*9+10,i.d*z-4)}" height="28" rx="4" fill="${i===sel?'#C7F36B':'#EAE4D5'}"/MLIBCM.github.io/>`;tx(X(i.s),y,i.x,i.t=='c'?17:15);h+='</g>'});
- h+='<rect x="0" y="100" width="92" height="120" fill="#F6F2E6"/MLIBCM.github.io/>';for(let i=0;i<5;i++)ln(0,142+i*12,92,142+i*12);
- const bass=+$('clave').value==18;D.key=keyAt(Math.max(0,off));h+=`<g fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"><path d="${bass?'M10 154c0-16 22-15 22 2 0 17-12 27-27 34':'M13 197c2 8 13 5 11-3L17 137c-2-15 11-22 10-9 0 13-23 25-22 43 2 17 30 18 30 1 0-13-21-16-22-2 0 5 3 8 8 9'}"/MLIBCM.github.io/></g>`+(bass?'<circle cx="12" cy="154" r="4"/MLIBCM.github.io/><circle cx="37" cy="148" r="2"/MLIBCM.github.io/><circle cx="37" cy="160" r="2"/MLIBCM.github.io/>':'');
+D.items.forEach((i,k)=>{if(i.t=='n'||i.t=='s'||!vw(i.s))return;const y=i.t=='c'?48:322;h+=`<g data-k="${k}"><rect x="${X(i.s)-6}" y="${y-18}" width="${Math.max(i.x.length*9+10,i.d*z-4)}" height="28" rx="4" fill="${i===sel?'#C7F36B':'#EAE4D5'}"/>`;tx(X(i.s),y,i.x,i.t=='c'?17:15);h+='</g>'});
+ h+='<rect x="0" y="100" width="92" height="120" fill="#F6F2E6"/>';for(let i=0;i<5;i++)ln(0,142+i*12,92,142+i*12);
+ const bass=+$('clave').value==18;D.key=keyAt(Math.max(0,off));h+=`<g fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"><path d="${bass?'M10 154c0-16 22-15 22 2 0 17-12 27-27 34':'M13 197c2 8 13 5 11-3L17 137c-2-15 11-22 10-9 0 13-23 25-22 43 2 17 30 18 30 1 0-13-21-16-22-2 0 5 3 8 8 9'}"/></g>`+(bass?'<circle cx="12" cy="154" r="4"/><circle cx="37" cy="148" r="2"/><circle cx="37" cy="160" r="2"/>':'');
  sig(40,D.key);const m0=barAt(Math.max(0,off));tx(80,163,m0.n,20);tx(80,187,m0.d,20);[off,z]=keep;return h}
-draw=()=>{const W=VW(),s=$('s');s.setAttribute('width',W);s.innerHTML=render(off,z,W)+`<line x1="${X(head)}" y1="20" x2="${X(head)}" y2="300" stroke="#8DAA46" stroke-width="2"/MLIBCM.github.io/>`};
+draw=()=>{const W=VW(),s=$('s');s.setAttribute('width',W);s.innerHTML=render(off,z,W)+`<line x1="${X(head)}" y1="20" x2="${X(head)}" y2="300" stroke="#8DAA46" stroke-width="2"/>`};
 tracks=()=>{const a=[...new Set([0,...D.items.filter(i=>i.t=='n').map(i=>i.tr)])].sort((a,b)=>a-b);if(!a.includes(track))track=a[0];$('tr').innerHTML=a.map(t=>`<option value="${t}">${DR(t)?'Percussão':'Faixa '+(t+1)}</option>`).join('');$('tr').value=track};
 const oldRefresh=refresh;refresh=()=>{norm();$('tom').value=D.key;oldRefresh()};
 const bt=(id,t)=>{const b=document.createElement('button');b.id=id;b.textContent=t;$('msg').before(b);return b};
@@ -227,14 +227,14 @@ bt('xml','Exportar MusicXML').onclick=()=>{const trs=[...$('tr').options].map(o=
   sc.forEach(m=>{const e=m.s+m.len,inm=t=>t>=m.s&&t<e;D.key=keyAt(m.s);parts+=`<measure number="${m.i+1}">`;
    const kc=!m.i||D.keys.some(x=>x[0]==m.s),tc=!m.i||D.sigs.some(x=>x[0]==m.s);
    if(kc||tc)parts+=`<attributes>${m.i?'':'<divisions>480</divisions>'}${kc?`<key><fifths>${D.key}</fifths></key>`:''}${tc?`<time><beats>${m.n}</beats><beat-type>${m.d}</beat-type></time>`:''}${m.i?'':DR(tr)?'<clef><sign>percussion</sign></clef>':$('clave').value==18?'<clef><sign>F</sign><line>4</line></clef>':'<clef><sign>G</sign><line>2</line></clef>'}</attributes>`;
-   if(!n)D.tempos.filter(x=>inm(x[0])).forEach(x=>parts+=`<direction><direction-type><words>♩=${Math.round(x[1])}</words></direction-type><offset>${x[0]-m.s}</offset><sound tempo="${x[1]}"/MLIBCM.github.io/></direction>`);
+   if(!n)D.tempos.filter(x=>inm(x[0])).forEach(x=>parts+=`<direction><direction-type><words>♩=${Math.round(x[1])}</words></direction-type><offset>${x[0]-m.s}</offset><sound tempo="${x[1]}"/></direction>`);
    if(!n)D.items.filter(i=>i.t=='s'&&inm(i.s)).forEach(i=>parts+=`<direction placement="above"><direction-type><rehearsal>${esc(i.x)}</rehearsal></direction-type></direction>`);if(lead)D.items.filter(i=>i.t=='c'&&inm(i.s)).forEach(c=>{const k=kindOf(c.x);if(k)parts+=k+`<offset>${c.s-m.s}</offset></harmony>`});
    m.vs.forEach((els,vi)=>{if(vi)parts+=`<backup><duration>${m.len}</duration></backup>`;const mem={};
     els.forEach(el=>{const wv=el.tri?el.v*1.5:el.v,b=base(wv),ty=el.whole?'':`<type>${TY[b]||'32nd'}</type>${b!=wv?'<dot/>':''}${el.tri?'<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>':''}`;
      let lyr='';if(lead&&!vi){const w=D.items.filter(i=>i.t=='w'&&!used.has(i)&&i.s<el.s+el.v-20).sort((a,b)=>a.s-b.s);w.forEach(i=>used.add(i));if(w.length)lyr=`<lyric><text>${esc(w.map(i=>i.x).join(' '))}</text></lyric>`}
      const v=`<voice>${vi+1}</voice>`;
      if(!el.n.length)parts+=`<note><rest/><duration>${el.v}</duration>${v}${ty}${lyr}</note>`;
-     el.n.forEach(({i,stop,start},j)=>{const s=spell(i.p),tg=t=>(stop?`<${t} type="stop"/MLIBCM.github.io/>`:'')+(start?`<${t} type="start"/MLIBCM.github.io/>`:'');
+     el.n.forEach(({i,stop,start},j)=>{const s=spell(i.p),tg=t=>(stop?`<${t} type="stop"/>`:'')+(start?`<${t} type="start"/>`:'');
       const cur=s.oct*7+s.l in mem?mem[s.oct*7+s.l]:kalt(s.l);mem[s.oct*7+s.l]=s.al;
       parts+=`<note>${j?'<chord/>':''}${DR(tr)?`<unpitched><display-step>${LN[s.l]}</display-step><display-octave>${s.oct}</display-octave></unpitched>`:`<pitch><step>${LN[s.l]}</step>${s.al?`<alter>${s.al}</alter>`:''}<octave>${s.oct}</octave></pitch>`}<duration>${el.v}</duration>${tg('tie')}${v}${ty}${!DR(tr)&&!stop&&cur!=s.al?`<accidental>${s.al>0?'sharp':s.al<0?'flat':'natural'}</accidental>`:''}${stop||start?`<notations>${tg('tied')}</notations>`:''}${j?'':lyr}</note>`})})});
    parts+='</measure>'});parts+='</part>'});
@@ -265,7 +265,7 @@ refresh();
 let tool='nav',fig=480,dot=false,trip=false,acc=null;
 const FIG=[[1920,'Semibreve'],[960,'Mínima'],[480,'Semínima'],[240,'Colcheia'],[120,'Semicolch.'],[60,'Fusa']];
 const dur=()=>Math.round(fig*(dot?1.5:1)*(trip?2/3:1));
-const icon=v=>`<svg width="18" height="26" style="background:none"><ellipse cx="7" cy="${v>=1920?13:20}" rx="5" ry="4" fill="${v>=960?'none':'#F1F0E8'}" stroke="#F1F0E8" stroke-width="1.8"/MLIBCM.github.io/>${v<1920?'<path d="M12 20V3" stroke="#111713" stroke-width="1.5"/MLIBCM.github.io/>':''}${[240,120,60].filter(x=>v<=x).map((x,i)=>`<path d="M12 ${3+i*5}l5 6" stroke="#111713" stroke-width="2"/MLIBCM.github.io/>`).join('')}</svg>`;
+const icon=v=>`<svg width="18" height="26" style="background:none"><ellipse cx="7" cy="${v>=1920?13:20}" rx="5" ry="4" fill="${v>=960?'none':'#F1F0E8'}" stroke="#F1F0E8" stroke-width="1.8"/>${v<1920?'<path d="M12 20V3" stroke="#111713" stroke-width="1.5"/>':''}${[240,120,60].filter(x=>v<=x).map((x,i)=>`<path d="M12 ${3+i*5}l5 6" stroke="#111713" stroke-width="2"/>`).join('')}</svg>`;
 const nav=document.querySelector('nav'),mk=(h,css)=>{const d=document.createElement('div');d.className='bar';d.innerHTML=h;d.style.cssText=css||'';return d};
 const top1=mk(`<button id="ini">⏮ Início</button><span id="tp"></span><button id="mais">☰ Mais opções</button>`,'background:#111713');
 const tools=mk(`<b>Toque na pauta para:</b>`+[['nav','Navegar'],['n','♩ Nota'],['r','Pausa'],['c','Cifra'],['w','Palavra'],['s','Parte'],['x','Apagar']].map(a=>`<button data-t="${a[0]}">${a[1]}</button>`).join(''));
@@ -326,8 +326,8 @@ top1.append($('bl'));
 const openOld=$('f').onchange;
 $('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=new Uint8Array(await f.arrayBuffer());if(u[0]==123||dec(u.slice(0,4))=='MThd')return openOld(e);
  stop();if(!D.items.length||confirm('Substituir a música atual? Cancelar acrescenta o texto no final.')){D={bpm:90,num:4,den:4,items:[]};norm();addTxt(dec(u),0)}else{const m=barAt(Math.max(0,total()-1));addTxt(dec(u),m.s+m.len)}e.target.value=''};
-const R0=render;render=(o,zz,W)=>{const k=[off,z];off=o;z=zz;let lab='';D.items.forEach((i,n)=>{const x=X(i.s);if(i.t=='s'&&x>60&&x<W)lab+=`<g data-k="${n}"><rect x="${x-8}" y="68" width="${i.x.length*9+14}" height="22" fill="#111713"/MLIBCM.github.io/><text x="${x}" y="84" font-size="14" fill="#F6F2E6">${esc(i.x)}</text></g>`});[off,z]=k;
- return`<rect y="24" width="${W}" height="36" fill="#EAE4D5"/MLIBCM.github.io/><path d="M0 60H${W}" stroke="#536253"/MLIBCM.github.io/><rect y="302" width="${W}" height="30" fill="#F1EDDF"/MLIBCM.github.io/><text x="4" y="46" font-size="12">Cifras</text><text x="4" y="322" font-size="12">Letra</text>`+R0(o,zz,W)+lab};
+const R0=render;render=(o,zz,W)=>{const k=[off,z];off=o;z=zz;let lab='';D.items.forEach((i,n)=>{const x=X(i.s);if(i.t=='s'&&x>60&&x<W)lab+=`<g data-k="${n}"><rect x="${x-8}" y="68" width="${i.x.length*9+14}" height="22" fill="#111713"/><text x="${x}" y="84" font-size="14" fill="#F6F2E6">${esc(i.x)}</text></g>`});[off,z]=k;
+ return`<rect y="24" width="${W}" height="36" fill="#EAE4D5"/><path d="M0 60H${W}" stroke="#536253"/><rect y="302" width="${W}" height="30" fill="#F1EDDF"/><text x="4" y="46" font-size="12">Cifras</text><text x="4" y="322" font-size="12">Letra</text>`+R0(o,zz,W)+lab};
 const P0=panel;panel=()=>{P0();if(sel?.t=='c'){D.key=keyAt(sel.s);const r=(D.key*7+120)%12;[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[7,'7']].forEach(([i,q])=>{const b=document.createElement('button'),n=(D.key<0?['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']:NM)[(r+i)%12]+q;b.textContent=n;const c=sel;b.onclick=()=>{c.x=n;done()};$('insp').append(b)})}
  if(!sel)$('insp').textContent=tool=='nav'?'Escolha acima o que inserir. Arraste o fundo para rolar.':tool=='n'?'Escolha a figura e toque na linha ou espaço da pauta.':tool=='r'?'Toque onde a pausa entra; as notas seguintes são empurradas.':'Toque no ponto desejado.';paint()};
 done();
